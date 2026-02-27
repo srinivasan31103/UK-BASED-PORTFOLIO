@@ -31,6 +31,7 @@
   color: var(--primary);
   position: sticky;
   top: 100px;
+  transition: all 0.3s ease;
 }
 
 .items {
@@ -49,13 +50,39 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
-  transition: var(--transition);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.pubItem::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: linear-gradient(180deg, var(--primary), var(--accent));
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pubItem:hover::before {
+  width: 4px;
 }
 
 .pubItem:hover {
-  box-shadow: 0 4px 20px var(--shadow);
-  border-color: rgba(27, 67, 50, 0.12);
-  transform: translateX(4px);
+  box-shadow: 0 8px 30px var(--shadow-md);
+  border-color: transparent;
+  transform: translateX(6px);
+  padding-left: 28px;
+}
+
+.pubItem:hover .pubTitle {
+  color: var(--primary);
+}
+
+.pubItem:hover .typeBadge {
+  transform: scale(1.05);
 }
 
 .pubContent {
@@ -74,6 +101,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+  transition: all 0.3s ease;
 }
 
 .pubTitle {
@@ -82,6 +110,7 @@
   font-weight: 600;
   line-height: 1.4;
   margin-bottom: 8px;
+  transition: color 0.3s ease;
 }
 
 .pubAuthors {
@@ -107,14 +136,36 @@
   font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-light);
-  transition: var(--transition);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   margin-top: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.doiLink::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--primary);
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 0;
+}
+
+.doiLink:hover::before {
+  transform: translateY(0);
+}
+
+.doiLink span,
+.doiLink svg {
+  position: relative;
+  z-index: 1;
 }
 
 .doiLink:hover {
-  color: var(--primary);
+  color: var(--white);
   border-color: var(--primary);
-  background: rgba(27, 67, 50, 0.04);
+  transform: scale(1.05);
 }
 
 @media (max-width: 768px) {

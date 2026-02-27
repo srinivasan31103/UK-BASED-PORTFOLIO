@@ -7,14 +7,14 @@
   height: var(--nav-height);
   display: flex;
   align-items: center;
-  transition: var(--transition);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   background: transparent;
 }
 
 .navbar.scrolled {
   background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
-  box-shadow: 0 2px 20px var(--shadow);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 30px var(--shadow);
 }
 
 .container {
@@ -34,6 +34,11 @@
   z-index: 1001;
 }
 
+.logo:hover .logoCrest {
+  transform: rotate(360deg);
+  box-shadow: 0 0 20px rgba(212, 163, 115, 0.4);
+}
+
 .logoCrest {
   width: 44px;
   height: 44px;
@@ -43,6 +48,7 @@
   align-items: center;
   justify-content: center;
   border: 2px solid var(--accent);
+  transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .logoCrest span {
@@ -64,6 +70,7 @@
   font-size: 1.05rem;
   color: var(--primary);
   line-height: 1.2;
+  transition: var(--transition);
 }
 
 .logoDept {
@@ -71,6 +78,7 @@
   color: var(--text-light);
   font-weight: 400;
   letter-spacing: 0.3px;
+  transition: var(--transition);
 }
 
 .navbar:not(.scrolled) .logoName,
@@ -86,7 +94,7 @@
 .navLinks {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
 .navLinks li a {
@@ -95,13 +103,33 @@
   font-weight: 500;
   color: var(--text-secondary);
   border-radius: 6px;
-  transition: var(--transition);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   letter-spacing: 0.2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.navLinks li a::before {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(-50%);
+}
+
+.navLinks li a:hover::before {
+  width: calc(100% - 36px);
 }
 
 .navLinks li a:hover {
   color: var(--primary);
-  background: rgba(27, 67, 50, 0.06);
+  background: rgba(27, 67, 50, 0.04);
+  transform: translateY(-1px);
 }
 
 .navbar:not(.scrolled) .navLinks li a {
@@ -110,7 +138,11 @@
 
 .navbar:not(.scrolled) .navLinks li a:hover {
   color: var(--white);
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.navbar:not(.scrolled) .navLinks li a::before {
+  background: var(--accent-light);
 }
 
 .activeLink {
@@ -119,9 +151,13 @@
   border-radius: 6px;
 }
 
+.activeLink::before {
+  width: calc(100% - 36px) !important;
+}
+
 .navbar:not(.scrolled) .activeLink {
   color: var(--white) !important;
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .hamburger {
@@ -129,6 +165,11 @@
   z-index: 1001;
   color: var(--primary);
   padding: 8px;
+  transition: all 0.3s ease;
+}
+
+.hamburger:hover {
+  transform: scale(1.1);
 }
 
 .navbar:not(.scrolled) .hamburger {
@@ -156,7 +197,7 @@
     justify-content: center;
     padding: 40px;
     gap: 4px;
-    transition: right 0.35s ease;
+    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: -4px 0 30px rgba(0, 0, 0, 0.15);
     z-index: 1000;
   }
@@ -167,7 +208,17 @@
 
   .navLinks li {
     width: 100%;
+    transform: translateX(20px);
+    opacity: 0;
+    animation: slideIn 0.3s ease forwards;
   }
+
+  .navLinks.open li:nth-child(1) { animation-delay: 0.1s; }
+  .navLinks.open li:nth-child(2) { animation-delay: 0.15s; }
+  .navLinks.open li:nth-child(3) { animation-delay: 0.2s; }
+  .navLinks.open li:nth-child(4) { animation-delay: 0.25s; }
+  .navLinks.open li:nth-child(5) { animation-delay: 0.3s; }
+  .navLinks.open li:nth-child(6) { animation-delay: 0.35s; }
 
   .navLinks li a {
     display: block;
@@ -177,9 +228,14 @@
     border-radius: 8px;
   }
 
+  .navLinks li a::before {
+    display: none;
+  }
+
   .navLinks li a:hover {
     background: rgba(27, 67, 50, 0.06) !important;
     color: var(--primary) !important;
+    transform: translateX(8px);
   }
 
   .overlay {
@@ -188,9 +244,22 @@
     inset: 0;
     background: rgba(0, 0, 0, 0.4);
     z-index: 999;
+    animation: fadeIn 0.3s ease;
   }
 
   .logoText {
     display: none;
   }
+}
+
+@keyframes slideIn {
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

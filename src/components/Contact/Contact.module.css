@@ -16,6 +16,11 @@
   border-radius: var(--border-radius-lg);
   padding: 40px;
   border: 1px solid var(--border);
+  transition: all 0.4s ease;
+}
+
+.form:hover {
+  box-shadow: 0 12px 40px var(--shadow);
 }
 
 .formRow {
@@ -26,6 +31,7 @@
 
 .formGroup {
   margin-bottom: 20px;
+  position: relative;
 }
 
 .formGroup label {
@@ -35,18 +41,23 @@
   font-weight: 600;
   color: var(--text);
   letter-spacing: 0.2px;
+  transition: color 0.3s ease;
+}
+
+.formGroup:focus-within label {
+  color: var(--primary);
 }
 
 .formGroup input,
 .formGroup textarea {
   width: 100%;
   padding: 14px 16px;
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   border-radius: var(--border-radius);
   font-size: 0.95rem;
   color: var(--text);
   background: var(--bg);
-  transition: var(--transition);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .formGroup input::placeholder,
@@ -57,7 +68,14 @@
 .formGroup input:focus,
 .formGroup textarea:focus {
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(27, 67, 50, 0.08);
+  box-shadow: 0 0 0 4px rgba(27, 67, 50, 0.08);
+  background: var(--white);
+  transform: translateY(-1px);
+}
+
+.formGroup input:hover,
+.formGroup textarea:hover {
+  border-color: var(--primary-light);
 }
 
 .formGroup textarea {
@@ -75,14 +93,40 @@
   border-radius: var(--border-radius);
   font-size: 0.95rem;
   font-weight: 600;
-  transition: var(--transition);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+}
+
+.submitBtn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: all 0.5s ease;
+}
+
+.submitBtn:hover::before {
+  width: 300px;
+  height: 300px;
 }
 
 .submitBtn:hover {
   background: var(--primary-light);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(27, 67, 50, 0.2);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(27, 67, 50, 0.3);
+  letter-spacing: 0.8px;
+}
+
+.submitBtn:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(27, 67, 50, 0.2);
 }
 
 /* Info Side */
@@ -98,6 +142,14 @@
   border-radius: var(--border-radius-lg);
   padding: 32px;
   border: 1px solid var(--border);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.infoCard:hover,
+.socialCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px var(--shadow-md);
+  border-color: transparent;
 }
 
 .infoCard h4,
@@ -119,6 +171,19 @@
   display: flex;
   gap: 14px;
   align-items: flex-start;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.infoItem:hover {
+  background: rgba(27, 67, 50, 0.03);
+  transform: translateX(4px);
+}
+
+.infoItem:hover .infoIcon {
+  color: var(--accent);
+  transform: scale(1.15);
 }
 
 .infoIcon {
@@ -126,6 +191,7 @@
   font-size: 1.2rem;
   margin-top: 2px;
   flex-shrink: 0;
+  transition: all 0.3s ease;
 }
 
 .infoItem > div {
@@ -146,6 +212,7 @@
   font-size: 0.95rem;
   color: var(--text-secondary);
   line-height: 1.5;
+  transition: color 0.3s ease;
 }
 
 a.infoValue:hover {
@@ -166,22 +233,49 @@ a.infoValue:hover {
   padding: 12px 16px;
   border: 1px solid var(--border);
   border-radius: var(--border-radius);
-  transition: var(--transition);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-secondary);
+  position: relative;
+  overflow: hidden;
+}
+
+.socialLink::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(27, 67, 50, 0.04), rgba(212, 163, 115, 0.06));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.socialLink:hover::before {
+  opacity: 1;
 }
 
 .socialLink:hover {
   border-color: var(--primary);
   color: var(--primary);
-  background: rgba(27, 67, 50, 0.04);
-  transform: translateY(-2px);
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px var(--shadow);
+}
+
+.socialLink:hover .socialIcon {
+  transform: scale(1.2) rotate(-5deg);
 }
 
 .socialIcon {
   font-size: 1.15rem;
   flex-shrink: 0;
+  transition: all 0.3s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.socialLink span {
+  position: relative;
+  z-index: 1;
 }
 
 @media (max-width: 768px) {

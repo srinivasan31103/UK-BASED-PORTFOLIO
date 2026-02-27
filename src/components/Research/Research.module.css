@@ -14,20 +14,57 @@
   border-radius: var(--border-radius-lg);
   padding: 32px;
   border: 1px solid var(--border);
-  transition: var(--transition);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   display: flex;
   flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(27, 67, 50, 0.02), rgba(212, 163, 115, 0.04));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), var(--accent), var(--primary-light));
+  background-size: 200% 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card:hover::after {
+  transform: scaleX(1);
 }
 
 .card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 40px var(--shadow-md);
-  border-color: rgba(27, 67, 50, 0.15);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px var(--shadow-md);
+  border-color: transparent;
 }
 
 .card:hover .arrow {
-  transform: translate(3px, -3px);
+  transform: translate(4px, -4px);
+  color: var(--accent);
+}
+
+.card:hover .cardTitle {
   color: var(--primary);
 }
 
@@ -36,6 +73,8 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
 }
 
 .status {
@@ -45,6 +84,7 @@
   font-weight: 600;
   letter-spacing: 0.3px;
   text-transform: uppercase;
+  transition: all 0.3s ease;
 }
 
 .active {
@@ -52,15 +92,26 @@
   color: var(--primary);
 }
 
+.card:hover .active {
+  background: var(--primary);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(27, 67, 50, 0.25);
+}
+
 .completed {
   background: rgba(212, 163, 115, 0.12);
   color: #9A7B5B;
 }
 
+.card:hover .completed {
+  background: var(--accent);
+  color: var(--primary-dark);
+}
+
 .arrow {
   font-size: 1.2rem;
   color: var(--text-light);
-  transition: var(--transition);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .cardTitle {
@@ -68,6 +119,9 @@
   color: var(--text);
   margin-bottom: 12px;
   line-height: 1.4;
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s ease;
 }
 
 .cardDesc {
@@ -76,6 +130,8 @@
   line-height: 1.7;
   margin-bottom: 24px;
   flex-grow: 1;
+  position: relative;
+  z-index: 1;
 }
 
 .cardFooter {
@@ -84,6 +140,8 @@
   gap: 12px;
   padding-top: 16px;
   border-top: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
 }
 
 .tags {
@@ -99,6 +157,12 @@
   border-radius: 6px;
   font-size: 0.78rem;
   font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.card:hover .tag {
+  background: rgba(27, 67, 50, 0.08);
+  color: var(--primary);
 }
 
 .funding {
