@@ -1,0 +1,234 @@
+.teaching {
+  padding: var(--section-padding);
+  background: var(--bg-alt);
+}
+
+.coursesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+.courseCard {
+  background: var(--card);
+  border-radius: var(--border-radius-lg);
+  padding: 32px;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.courseCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px var(--shadow);
+  border-color: rgba(27, 67, 50, 0.12);
+}
+
+.courseHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.courseCode {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  padding: 4px 10px;
+  background: rgba(27, 67, 50, 0.06);
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.courseLevel {
+  font-size: 0.82rem;
+  color: var(--accent);
+  font-weight: 600;
+  padding: 4px 10px;
+  background: rgba(212, 163, 115, 0.1);
+  border-radius: 4px;
+}
+
+.courseTitle {
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.courseTerm {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.courseDesc {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+/* Testimonials */
+.testimonialSection {
+  margin-bottom: 48px;
+}
+
+.testimonialHeading {
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: 32px;
+  font-size: 1.5rem;
+}
+
+.testimonialCarousel {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.navBtn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: var(--transition);
+  background: var(--card);
+}
+
+.navBtn:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+  background: rgba(27, 67, 50, 0.04);
+}
+
+.testimonialContent {
+  flex: 1;
+  text-align: center;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.quote {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.author {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  transition: var(--transition);
+  padding: 0;
+}
+
+.activeDot {
+  background: var(--primary);
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* Office Hours */
+.officeHours {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 28px 40px;
+  background: var(--card);
+  border-radius: var(--border-radius-lg);
+  border: 1px solid var(--border);
+}
+
+.officeItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.officeItem > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.officeIcon {
+  font-size: 1.3rem;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.officeLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-light);
+}
+
+.officeValue {
+  font-size: 0.95rem;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.officeDivider {
+  width: 1px;
+  height: 40px;
+  background: var(--border);
+}
+
+@media (max-width: 768px) {
+  .coursesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .testimonialCarousel {
+    gap: 12px;
+  }
+
+  .navBtn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .officeHours {
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+  }
+
+  .officeDivider {
+    width: 60px;
+    height: 1px;
+  }
+}
