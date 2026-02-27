@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { FiArrowUp } from 'react-icons/fi';
 import { SiGooglescholar, SiOrcid, SiResearchgate, SiLinkedin } from 'react-icons/si';
 import { professorData } from '../../data/professorData';
 import styles from './Footer.module.css';
@@ -21,10 +20,6 @@ const socialLinks = [
 ];
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
     <footer className={styles.footer}>
       <div className="container">
@@ -74,10 +69,6 @@ export default function Footer() {
           <p className={styles.copyright}>
             &copy; {new Date().getFullYear()} {professorData.name}. {professorData.university}. All rights reserved.
           </p>
-          <button className={styles.backToTop} onClick={scrollToTop} aria-label="Scroll to top">
-            <FiArrowUp />
-            <span>Back to Top</span>
-          </button>
         </div>
       </div>
     </footer>

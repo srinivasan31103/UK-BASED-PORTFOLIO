@@ -45,7 +45,8 @@ export const professorData = {
       description: "Investigating how the visual cortex processes and interprets complex visual stimuli, using computational models to simulate neural pathways and predict perceptual outcomes.",
       tags: ["Neuroscience", "Vision", "Modelling"],
       status: "Active",
-      funding: "EPSRC Programme Grant"
+      funding: "EPSRC Programme Grant",
+      link: "https://www.imperial.ac.uk/computing/research"
     },
     {
       id: 2,
@@ -53,7 +54,8 @@ export const professorData = {
       description: "Developing next-generation non-invasive brain-computer interfaces for individuals with motor disabilities, leveraging machine learning for real-time signal decoding.",
       tags: ["BCI", "Machine Learning", "Accessibility"],
       status: "Active",
-      funding: "Wellcome Trust"
+      funding: "Wellcome Trust",
+      link: "https://wellcome.org/grant-funding"
     },
     {
       id: 3,
@@ -61,7 +63,8 @@ export const professorData = {
       description: "Creating novel neural network architectures that more closely mimic biological neural circuits, aiming for greater efficiency, robustness, and interpretability.",
       tags: ["AI", "Deep Learning", "Bio-inspired"],
       status: "Active",
-      funding: "Royal Society Research Grant"
+      funding: "Royal Society Research Grant",
+      link: "https://royalsociety.org/grants-schemes-awards"
     },
     {
       id: 4,
@@ -69,7 +72,8 @@ export const professorData = {
       description: "Using multimodal physiological data and computational models to predict and monitor cognitive load in real-time for applications in education and workplace safety.",
       tags: ["Cognition", "Real-time", "Applied"],
       status: "Completed",
-      funding: "Innovate UK"
+      funding: "Innovate UK",
+      link: "https://www.ukri.org/councils/innovate-uk"
     },
     {
       id: 5,
@@ -77,7 +81,8 @@ export const professorData = {
       description: "Developing methods for understanding and explaining the decision-making processes within deep neural networks, bridging insights from neuroscience and AI.",
       tags: ["XAI", "Interpretability", "Trust"],
       status: "Active",
-      funding: "EPSRC"
+      funding: "EPSRC",
+      link: "https://epsrc.ukri.org"
     },
     {
       id: 6,
@@ -85,7 +90,8 @@ export const professorData = {
       description: "Computational investigation of how the hippocampus and neocortex interact during sleep for memory consolidation, with implications for continual learning in AI.",
       tags: ["Memory", "Sleep", "Continual Learning"],
       status: "Active",
-      funding: "European Research Council"
+      funding: "European Research Council",
+      link: "https://erc.europa.eu"
     }
   ],
 

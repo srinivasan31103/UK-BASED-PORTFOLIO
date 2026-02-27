@@ -27,6 +27,11 @@ export default function HomePage() {
       <section className={styles.hero}>
         <div className={styles.heroOverlay} />
         <div className={styles.heroPattern} />
+        <div className={styles.heroDots} />
+        <div className={styles.heroGlow1} />
+        <div className={styles.heroGlow2} />
+        <div className={styles.heroLine1} />
+        <div className={styles.heroLine2} />
 
         <div className={`container ${styles.heroContent}`}>
           <motion.div

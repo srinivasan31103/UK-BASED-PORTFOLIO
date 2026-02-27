@@ -18,8 +18,11 @@ export default function Research() {
       <div className="container">
         <div className={styles.grid}>
           {professorData.research.map((project, i) => (
-            <motion.div
+            <motion.a
               key={project.id}
+              href={project.link}
+              target="_blank"
+              rel="noopener noreferrer"
               className={styles.card}
               custom={i}
               variants={cardVariants}
@@ -45,7 +48,7 @@ export default function Research() {
                 </div>
                 <span className={styles.funding}>{project.funding}</span>
               </div>
-            </motion.div>
+            </motion.a>
           ))}
         </div>
       </div>

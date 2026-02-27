@@ -5,29 +5,170 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #0F2B1F 0%, #1B4332 40%, #2D6A4F 100%);
+  background: linear-gradient(160deg, #081C13 0%, #0F2B1F 20%, #1B4332 50%, #2D6A4F 80%, #1B4332 100%);
   overflow: hidden;
 }
 
+/* Animated gradient blobs */
 .heroOverlay {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 30% 50%, rgba(212, 163, 115, 0.08) 0%, transparent 60%);
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(ellipse 600px 500px at 25% 30%, rgba(212, 163, 115, 0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 400px at 75% 65%, rgba(45, 106, 79, 0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 400px 350px at 60% 15%, rgba(212, 163, 115, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 550px 450px at 15% 80%, rgba(27, 67, 50, 0.4) 0%, transparent 65%);
+  animation: morphBlobs 20s ease-in-out infinite alternate;
 }
 
+/* Glowing aurora wave lines */
 .heroPattern {
   position: absolute;
   inset: 0;
-  opacity: 0.03;
-  background-image:
-    linear-gradient(30deg, #fff 12%, transparent 12.5%, transparent 87%, #fff 87.5%, #fff),
-    linear-gradient(150deg, #fff 12%, transparent 12.5%, transparent 87%, #fff 87.5%, #fff),
-    linear-gradient(30deg, #fff 12%, transparent 12.5%, transparent 87%, #fff 87.5%, #fff),
-    linear-gradient(150deg, #fff 12%, transparent 12.5%, transparent 87%, #fff 87.5%, #fff),
-    linear-gradient(60deg, rgba(255,255,255,0.5) 25%, transparent 25.5%, transparent 75%, rgba(255,255,255,0.5) 75%, rgba(255,255,255,0.5)),
-    linear-gradient(60deg, rgba(255,255,255,0.5) 25%, transparent 25.5%, transparent 75%, rgba(255,255,255,0.5) 75%, rgba(255,255,255,0.5));
-  background-size: 80px 140px;
-  background-position: 0 0, 0 0, 40px 70px, 40px 70px, 0 0, 40px 70px;
+  overflow: hidden;
+}
+
+.heroPattern::before {
+  content: '';
+  position: absolute;
+  bottom: -5%;
+  left: -10%;
+  width: 120%;
+  height: 70%;
+  background:
+    radial-gradient(ellipse 100% 60% at 50% 100%, rgba(212, 163, 115, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 50% at 30% 100%, rgba(45, 106, 79, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse 90% 40% at 70% 100%, rgba(212, 163, 115, 0.08) 0%, transparent 55%);
+  filter: blur(40px);
+  animation: auroraWave 12s ease-in-out infinite alternate;
+}
+
+.heroPattern::after {
+  content: '';
+  position: absolute;
+  top: -5%;
+  right: -10%;
+  width: 120%;
+  height: 60%;
+  background:
+    radial-gradient(ellipse 70% 50% at 80% 0%, rgba(212, 163, 115, 0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 60% 10%, rgba(45, 106, 79, 0.15) 0%, transparent 50%);
+  filter: blur(50px);
+  animation: auroraWave2 15s ease-in-out infinite alternate;
+}
+
+/* Floating ring decoration elements */
+.heroGlow1 {
+  position: absolute;
+  top: 10%;
+  right: 8%;
+  width: 250px;
+  height: 250px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 163, 115, 0.15);
+  animation: floatRing 18s ease-in-out infinite;
+}
+
+.heroGlow1::before {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 163, 115, 0.1);
+  animation: floatRing 12s ease-in-out infinite reverse;
+}
+
+.heroGlow2 {
+  position: absolute;
+  bottom: 15%;
+  left: 5%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  animation: floatRing2 22s ease-in-out infinite;
+}
+
+.heroGlow2::before {
+  content: '';
+  position: absolute;
+  inset: 15px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Animated line accents */
+.heroLine1 {
+  position: absolute;
+  top: 20%;
+  left: 0;
+  width: 30%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 163, 115, 0.25), transparent);
+  animation: slideLine 8s ease-in-out infinite;
+}
+
+.heroLine2 {
+  position: absolute;
+  bottom: 30%;
+  right: 0;
+  width: 25%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+  animation: slideLine2 10s ease-in-out infinite;
+}
+
+/* Dot grid overlay */
+.heroDots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 75%);
+}
+
+@keyframes morphBlobs {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  50% { transform: translate(3%, -2%) scale(1.05) rotate(2deg); }
+  100% { transform: translate(-2%, 3%) scale(0.95) rotate(-2deg); }
+}
+
+@keyframes auroraWave {
+  0% { transform: translateX(0) scaleY(1); opacity: 0.7; }
+  50% { transform: translateX(5%) scaleY(1.2); opacity: 1; }
+  100% { transform: translateX(-3%) scaleY(0.9); opacity: 0.8; }
+}
+
+@keyframes auroraWave2 {
+  0% { transform: translateX(0) scaleY(1); opacity: 0.5; }
+  50% { transform: translateX(-4%) scaleY(1.15); opacity: 0.8; }
+  100% { transform: translateX(3%) scaleY(0.85); opacity: 0.6; }
+}
+
+@keyframes floatRing {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 0.5; }
+  25% { transform: translate(15px, -20px) rotate(90deg); opacity: 0.8; }
+  50% { transform: translate(-10px, 10px) rotate(180deg); opacity: 0.4; }
+  75% { transform: translate(20px, 15px) rotate(270deg); opacity: 0.7; }
+}
+
+@keyframes floatRing2 {
+  0%, 100% { transform: translate(0, 0); opacity: 0.4; }
+  33% { transform: translate(-20px, -15px); opacity: 0.7; }
+  66% { transform: translate(15px, 20px); opacity: 0.3; }
+}
+
+@keyframes slideLine {
+  0%, 100% { transform: translateX(-100%); opacity: 0; }
+  50% { transform: translateX(100%); opacity: 1; }
+}
+
+@keyframes slideLine2 {
+  0%, 100% { transform: translateX(100%); opacity: 0; }
+  50% { transform: translateX(-100%); opacity: 1; }
 }
 
 .heroContent {
