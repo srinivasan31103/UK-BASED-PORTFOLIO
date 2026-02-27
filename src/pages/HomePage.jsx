@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { FiArrowRight, FiBookOpen, FiFileText, FiUsers, FiMail } from 'react-icons/fi';
 import { professorData } from '../data/professorData';
+import professorImg from '../assets/professor.jpg';
 import styles from './HomePage.module.css';
 
 const fadeInUp = {
@@ -35,9 +36,11 @@ export default function HomePage() {
             transition={{ duration: 0.8 }}
           >
             <div className={styles.photo}>
-              <div className={styles.photoPlaceholder}>
-                <span>{professorData.firstName[0]}{professorData.lastName[0]}</span>
-              </div>
+              <img
+                src={professorImg}
+                alt={professorData.name}
+                className={styles.photoImg}
+              />
             </div>
           </motion.div>
 
