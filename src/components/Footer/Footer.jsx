@@ -1,14 +1,16 @@
+import { Link } from 'react-router-dom';
 import { FiArrowUp } from 'react-icons/fi';
 import { SiGooglescholar, SiOrcid, SiResearchgate, SiLinkedin } from 'react-icons/si';
 import { professorData } from '../../data/professorData';
 import styles from './Footer.module.css';
 
 const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Research', href: '#research' },
-  { label: 'Publications', href: '#publications' },
-  { label: 'Teaching', href: '#teaching' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Research', to: '/research' },
+  { label: 'Publications', to: '/publications' },
+  { label: 'Teaching', to: '/teaching' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 const socialLinks = [
@@ -43,7 +45,7 @@ export default function Footer() {
             <ul>
               {navLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href}>{link.label}</a>
+                  <Link to={link.to}>{link.label}</Link>
                 </li>
               ))}
             </ul>

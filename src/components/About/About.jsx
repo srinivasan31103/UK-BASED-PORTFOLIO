@@ -12,13 +12,8 @@ export default function About() {
   const { about } = professorData;
 
   return (
-    <section className={styles.about} id="about">
+    <section className={styles.about}>
       <div className="container">
-        <div className="section-header">
-          <h2>About</h2>
-          <p>Academic background, research interests, and professional affiliations</p>
-        </div>
-
         <div className={styles.grid}>
           <motion.div
             className={styles.bioSection}

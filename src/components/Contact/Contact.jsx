@@ -33,13 +33,8 @@ export default function Contact() {
   };
 
   return (
-    <section className={styles.contact} id="contact">
+    <section className={styles.contact}>
       <div className="container">
-        <div className="section-header">
-          <h2>Contact</h2>
-          <p>Get in touch for research collaborations, speaking engagements, or academic enquiries</p>
-        </div>
-
         <div className={styles.grid}>
           <motion.form
             className={styles.form}

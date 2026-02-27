@@ -14,13 +14,8 @@ const cardVariants = {
 
 export default function Research() {
   return (
-    <section className={styles.research} id="research">
+    <section className={styles.research}>
       <div className="container">
-        <div className="section-header">
-          <h2>Research</h2>
-          <p>Current and completed research projects spanning computational neuroscience, AI, and brain-computer interfaces</p>
-        </div>
-
         <div className={styles.grid}>
           {professorData.research.map((project, i) => (
             <motion.div

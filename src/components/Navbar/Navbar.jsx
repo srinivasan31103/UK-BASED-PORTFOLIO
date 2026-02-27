@@ -1,24 +1,32 @@
 import { useState, useEffect } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { FiMenu, FiX } from 'react-icons/fi';
 import styles from './Navbar.module.css';
 
 const navLinks = [
-  { label: 'About', href: '#about' },
-  { label: 'Research', href: '#research' },
-  { label: 'Publications', href: '#publications' },
-  { label: 'Teaching', href: '#teaching' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', to: '/' },
+  { label: 'About', to: '/about' },
+  { label: 'Research', to: '/research' },
+  { label: 'Publications', to: '/publications' },
+  { label: 'Teaching', to: '/teaching' },
+  { label: 'Contact', to: '/contact' },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  const isHome = location.pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location]);
 
   useEffect(() => {
     if (menuOpen) {
@@ -29,12 +37,12 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ''; };
   }, [menuOpen]);
 
-  const handleLinkClick = () => setMenuOpen(false);
+  const navClass = `${styles.navbar} ${scrolled || !isHome ? styles.scrolled : ''}`;
 
   return (
-    <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}>
+    <nav className={navClass}>
       <div className={styles.container}>
-        <a href="#" className={styles.logo}>
+        <Link to="/" className={styles.logo}>
           <div className={styles.logoCrest}>
             <span>RW</span>
           </div>
@@ -42,14 +50,18 @@ export default function Navbar() {
             <span className={styles.logoName}>Prof. Whitmore</span>
             <span className={styles.logoDept}>Imperial College London</span>
           </div>
-        </a>
+        </Link>
 
         <ul className={`${styles.navLinks} ${menuOpen ? styles.open : ''}`}>
           {navLinks.map((link) => (
             <li key={link.label}>
-              <a href={link.href} onClick={handleLinkClick}>
+              <NavLink
+                to={link.to}
+                end={link.to === '/'}
+                className={({ isActive }) => isActive ? styles.activeLink : ''}
+              >
                 {link.label}
-              </a>
+              </NavLink>
             </li>
           ))}
         </ul>

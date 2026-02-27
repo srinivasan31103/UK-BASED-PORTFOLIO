@@ -23,13 +23,8 @@ export default function Teaching() {
     setTestimonialIndex((prev) => (prev - 1 + teaching.testimonials.length) % teaching.testimonials.length);
 
   return (
-    <section className={styles.teaching} id="teaching">
+    <section className={styles.teaching}>
       <div className="container">
-        <div className="section-header">
-          <h2>Teaching</h2>
-          <p>Current modules and courses at Imperial College London</p>
-        </div>
-
         <div className={styles.coursesGrid}>
           {teaching.courses.map((course, i) => (
             <motion.div

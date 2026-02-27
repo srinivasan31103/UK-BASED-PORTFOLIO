@@ -16,13 +16,8 @@ const typeColors = {
 
 export default function Publications() {
   return (
-    <section className={styles.publications} id="publications">
+    <section className={styles.publications}>
       <div className="container">
-        <div className="section-header">
-          <h2>Publications</h2>
-          <p>Selected publications in peer-reviewed journals, conferences, and books</p>
-        </div>
-
         <div className={styles.timeline}>
           {professorData.publications.map((group) => (
             <div key={group.year} className={styles.yearGroup}>
